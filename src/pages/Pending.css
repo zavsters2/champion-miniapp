@@ -1,0 +1,76 @@
+.pending-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.pending-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.pending-page h1 {
+  font-size: 24px;
+}
+
+.pending-text {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 360px;
+}
+
+.pending-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+  align-self: stretch;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.check-item {
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.check-done {
+  color: var(--green);
+  border-color: var(--green);
+  background: var(--green-dim);
+}
+
+.check-active {
+  color: var(--yellow);
+  border-color: var(--yellow);
+  background: var(--yellow-dim);
+}
+
+.btn-ghost {
+  margin-top: 24px;
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--accent-light);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}

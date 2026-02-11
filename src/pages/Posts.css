@@ -1,0 +1,352 @@
+.posts-page {
+  padding: 40px 48px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+/* ─── Header ─── */
+.posts-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.posts-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.posts-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 4px 0 0;
+}
+
+.posts-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.posts-filter {
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.posts-filter:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.posts-filter--active {
+  background: #fff;
+  color: #0a0a0a;
+  border-color: #fff;
+}
+
+/* ─── Table (desktop) ─── */
+.posts-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.posts-table-head {
+  display: grid;
+  grid-template-columns: 2.5fr 0.8fr 0.7fr 0.7fr 0.7fr 0.7fr 1.2fr;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.posts-table-head .pt-col {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.posts-table-row {
+  display: grid;
+  grid-template-columns: 2.5fr 0.8fr 0.7fr 0.7fr 0.7fr 0.7fr 1.2fr;
+  gap: 12px;
+  padding: 14px 20px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.15s ease;
+}
+
+.posts-table-row:last-child {
+  border-bottom: none;
+}
+
+.posts-table-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Post column */
+.pt-col--post {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pt-thumb {
+  width: 48px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.pt-post-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pt-platform {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.pt-caption {
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-date {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Status badge */
+.pt-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.pt-status--approved {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.pt-status--pending {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+/* Stat columns */
+.pt-col--views,
+.pt-col--likes,
+.pt-col--installs,
+.pt-col--earned {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pt-stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pt-stat-value--earned {
+  color: #34d399;
+}
+
+.pt-stat-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: none;
+}
+
+/* Milestone column */
+.pt-milestone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.pt-milestone-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.pt-milestone-fill {
+  height: 100%;
+  background: #C12CD1;
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.pt-milestone-text {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pt-milestone-done {
+  font-size: 11px;
+  color: #34d399;
+  font-weight: 500;
+}
+
+/* ─── Cards (mobile) — hidden on desktop ─── */
+.posts-cards {
+  display: none;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .posts-table {
+    display: none;
+  }
+
+  .posts-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .posts-page {
+    padding: 24px 16px 48px;
+  }
+}
+
+/* ─── Mobile cards ─── */
+.post-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-card-top {
+  display: flex;
+  gap: 12px;
+}
+
+.post-card-thumb {
+  width: 56px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.post-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-card-platform {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.post-card-caption {
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-card-date {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.post-card-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.post-card-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.post-card-stat-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.post-card-stat-val--earned {
+  color: #34d399;
+}
+
+.post-card-stat-lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.post-card-milestone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

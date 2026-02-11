@@ -1,0 +1,24 @@
+{
+  "name": "Champion Program",
+  "id": "com.picsart.edit.champion-program",
+  "packageId": "com.picsart.edit.champion-program",
+  "productBundle": "com.picsart.studio",
+  "appVersion": "v9",
+  "platformVersion": "v12",
+  "experience": "Create",
+  "platforms": ["website"],
+  "extensions": [
+    {
+      "params": [
+        { "name": "webViewMode", "value": "fullScreen", "type": "string" },
+        { "name": "inputFormats", "type": "string", "value": [""] },
+        { "name": "outputFormats", "type": "string", "value": [""] }
+      ],
+      "type": "Content",
+      "htmlRenderingEnabled": true
+    }
+  ],
+  "isPublic": true,
+  "isTrusted": false,
+  "isModuleFederated": false
+}

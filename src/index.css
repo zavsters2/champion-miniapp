@@ -1,0 +1,75 @@
+/* Cascade Design System provides theme variables via :root.dark / :root.light
+   --backgrounds-*, --texts-*, --primary-*, --controls-*, --radius-*, etc.
+   We alias a few for convenience in page CSS. */
+
+:root {
+  /* Aliases mapping custom tokens to Cascade DS tokens */
+  --bg-card: var(--backgrounds-tint-1);
+  --bg-card-hover: var(--backgrounds-tint-2);
+  --bg-input: var(--controls-background-default);
+  --border: var(--controls-border-default);
+  --text: var(--texts-base);
+  --text-secondary: var(--texts-tint-1);
+  --accent: var(--primary-base-default);
+  --accent-light: var(--primary-base-action);
+  --accent-glow: var(--primary-alpha-20);
+  --green: var(--success-base-default);
+  --green-dim: var(--positive-base-default);
+  --yellow: var(--warning-base-default);
+  --yellow-dim: var(--warning-base-default);
+  --red: var(--error-base-default);
+  --blue: var(--information-base-default);
+  --radius: var(--radius-12);
+  --radius-sm: var(--radius-8);
+  --radius-lg: var(--radius-16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  background-color: var(--backgrounds-base);
+  color: var(--texts-base);
+}
+
+#root {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+a {
+  color: var(--primary-base-default);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}

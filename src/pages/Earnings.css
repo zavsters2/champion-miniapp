@@ -1,0 +1,151 @@
+.earnings-page {
+  padding: 40px 48px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+.earnings-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+/* ─── Hero card ─── */
+.earnings-hero {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.earnings-hero-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.earnings-hero-value {
+  font-size: 44px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.earnings-hero-pending {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ─── Sections ─── */
+.earn-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.earn-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+/* ─── Table rows ─── */
+.earn-table {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.earn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.earn-row:last-child {
+  border-bottom: none;
+}
+
+.earn-row--total {
+  background: rgba(193, 44, 209, 0.08);
+}
+
+.earn-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.earn-row-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.earn-row-detail {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.earn-row-amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.earn-row--total .earn-row-label {
+  color: #C12CD1;
+  font-weight: 600;
+}
+
+.earn-row--total .earn-row-amount {
+  font-size: 17px;
+  color: #C12CD1;
+}
+
+.earn-row-dim {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.earn-row-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.earn-note {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .earnings-page {
+    padding: 24px 16px 48px;
+  }
+
+  .earnings-hero {
+    padding: 24px 16px;
+  }
+
+  .earnings-hero-value {
+    font-size: 36px;
+  }
+}

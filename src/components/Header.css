@@ -1,0 +1,144 @@
+.pa-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: #000;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pa-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 56px;
+}
+
+/* Logo */
+.pa-header-logo {
+  flex-shrink: 0;
+  text-decoration: none !important;
+  display: flex;
+  align-items: center;
+}
+.pa-header-logo:hover,
+.pa-header-logo:visited,
+.pa-header-logo:active {
+  text-decoration: none;
+}
+
+.pa-logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+/* Nav */
+.pa-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pa-header-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pa-header-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Right actions */
+.pa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pa-header-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.pa-header-search:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pa-header-cta {
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: none;
+  background: #C12CD1;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pa-header-cta:hover {
+  background: #d43de3;
+}
+
+.pa-header-login {
+  padding: 7px 20px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pa-header-login:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .pa-header-inner {
+    padding: 0 16px;
+  }
+
+  .pa-header-nav {
+    display: none;
+  }
+
+  .pa-header-cta {
+    display: none;
+  }
+}

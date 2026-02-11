@@ -1,0 +1,265 @@
+/* ═══════════════════════════════════════
+   LOGIN PAGE — Picsart style
+   Split: dark creative left · white card right
+   ═══════════════════════════════════════ */
+
+.login-page {
+  display: flex;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #0a0a0a;
+}
+
+/* ── Left: creative collage ── */
+.login-left {
+  display: none;
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.login-left-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.login-left-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.3) 100%);
+}
+
+/* Fake Picsart UI elements on top of the image */
+.login-left-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  pointer-events: none;
+}
+
+.login-ui-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(30,30,30,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 12px 18px;
+  max-width: 420px;
+}
+
+.login-ui-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}
+.login-ui-dot:first-child { background: #ff5f57; }
+.login-ui-dot:nth-child(2) { background: #ffbd2e; }
+.login-ui-dot:nth-child(3) { background: #28c840; }
+
+.login-ui-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: 12px;
+}
+
+.login-ui-tab {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.login-ui-tab--active {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+
+.login-ui-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(30,30,30,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px 20px;
+  max-width: 280px;
+}
+
+.login-ui-slider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.login-ui-slider span {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.login-ui-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 2px;
+  position: relative;
+}
+
+.login-ui-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.login-ui-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+/* ── Right: login card ── */
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: #fff;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+/* Account buttons */
+.login-accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.login-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 20px;
+  background: #fff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.login-account:hover {
+  border-color: #bbb;
+  background: #fafafa;
+}
+
+.login-account:active {
+  background: #f0f0f0;
+}
+
+.login-account-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.login-account-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+}
+
+/* "Continue with another" variant */
+.login-account--alt {
+  justify-content: center;
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+}
+
+.login-account--alt:hover {
+  background: #eee;
+  border-color: #ccc;
+}
+
+.login-account--alt .login-account-label {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Terms text */
+.login-terms {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.login-terms a {
+  color: #C12CD1;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-terms a:hover {
+  text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — show left panel on wider screens
+   ═══════════════════════════════════════ */
+@media (min-width: 768px) {
+  .login-left {
+    display: block;
+  }
+  .login-right {
+    flex: 0 0 480px;
+    padding: 40px 48px;
+  }
+  .login-heading {
+    font-size: 32px;
+  }
+}
