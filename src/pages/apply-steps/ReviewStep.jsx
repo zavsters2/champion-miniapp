@@ -1,42 +1,38 @@
-import { Text, TextElementTypes } from '@picsart/design-system/components/Text';
-import { Chip, ChipSkins } from '@picsart/design-system/components/Chip';
-import { Divider } from '@picsart/design-system/components/Divider';
-
 export default function ReviewStep({ formData, goToStep }) {
   return (
     <div className="review-step">
-      <Text elementType={TextElementTypes.H2} className="step-title">Review Your Application</Text>
+      <h2 className="step-title">Review Your Application</h2>
 
       <div className="review-section">
         <div className="review-section-header">
-          <Text elementType={TextElementTypes.Label} className="review-label">Contact Info</Text>
+          <label className="review-label">Contact Info</label>
           <button className="review-edit" onClick={() => goToStep(3)}>Edit</button>
         </div>
         <div className="review-detail">
-          <Text elementType={TextElementTypes.Strong}>{formData.name}</Text>
-          <Text elementType={TextElementTypes.Span} className="review-detail-sub">{formData.email}</Text>
+          <strong>{formData.name}</strong>
+          <span className="review-detail-sub">{formData.email}</span>
         </div>
       </div>
 
-      <Divider />
+      <hr className="step-divider" />
 
       <div className="review-section">
         <div className="review-section-header">
-          <Text elementType={TextElementTypes.Label} className="review-label">Social Accounts</Text>
+          <label className="review-label">Social Accounts</label>
           <button className="review-edit" onClick={() => goToStep(4)}>Edit</button>
         </div>
         <div className="platform-chips">
           {formData.platforms.map((p) => (
-            <Chip key={p} text={p} skin={ChipSkins.Primary} isActive />
+            <span key={p} className="platform-chip">{p}</span>
           ))}
         </div>
         <div className="review-handles">
           {formData.platforms.map((p) => (
             <div className="review-handle-row" key={p}>
-              <Text elementType={TextElementTypes.Span} className="review-handle-platform">{p}</Text>
-              <Text elementType={TextElementTypes.Span} className="review-handle-value">
+              <span className="review-handle-platform">{p}</span>
+              <span className="review-handle-value">
                 {formData.handles[p] || '—'}
-              </Text>
+              </span>
             </div>
           ))}
         </div>
@@ -44,22 +40,22 @@ export default function ReviewStep({ formData, goToStep }) {
 
       {formData.whyJoin && (
         <>
-          <Divider />
+          <hr className="step-divider" />
           <div className="review-section">
             <div className="review-section-header">
-              <Text elementType={TextElementTypes.Label} className="review-label">Why Join</Text>
+              <label className="review-label">Why Join</label>
               <button className="review-edit" onClick={() => goToStep(3)}>Edit</button>
             </div>
-            <Text elementType={TextElementTypes.P} className="review-why">{formData.whyJoin}</Text>
+            <p className="review-why">{formData.whyJoin}</p>
           </div>
         </>
       )}
 
-      <Divider />
+      <hr className="step-divider" />
 
-      <Text elementType={TextElementTypes.P} className="review-note">
+      <p className="review-note">
         We review applications within 24–48 hours. No minimum follower count required.
-      </Text>
+      </p>
     </div>
   );
 }

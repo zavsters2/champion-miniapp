@@ -1,6 +1,3 @@
-import { Text, TextElementTypes } from '@picsart/design-system/components/Text';
-import { TextField, ControlSizesLG } from '@picsart/design-system/components/TextField';
-
 const PLATFORMS = [
   { id: 'TikTok', placeholder: '@username' },
   { id: 'Instagram', placeholder: '@username' },
@@ -24,21 +21,18 @@ export default function SocialsStep({ formData, setFormData }) {
 
   return (
     <div className="socials-step">
-      <Text elementType={TextElementTypes.H2} className="step-title">
-        Your Social Accounts
-      </Text>
-      <Text elementType={TextElementTypes.P} className="step-subtitle">
+      <h2 className="step-title">Your Social Accounts</h2>
+      <p className="step-subtitle">
         Enter at least one handle so we know where to find you.
-      </Text>
+      </p>
 
       <div className="socials-fields">
         {PLATFORMS.map((p) => (
           <div className="field" key={p.id}>
-            <Text elementType={TextElementTypes.Label} className="field-label">
-              {p.id}
-            </Text>
-            <TextField
-              size={ControlSizesLG}
+            <label className="field-label">{p.id}</label>
+            <input
+              className="field-input"
+              type="text"
               placeholder={p.placeholder}
               value={formData.handles[p.id] || ''}
               onChange={(e) => setHandle(p.id, e.target.value)}
@@ -47,14 +41,11 @@ export default function SocialsStep({ formData, setFormData }) {
         ))}
       </div>
 
-      <Text
-        elementType={TextElementTypes.Span}
-        className={`platforms-hint ${filled > 0 ? 'platforms-hint--valid' : ''}`}
-      >
+      <span className={`platforms-hint ${filled > 0 ? 'platforms-hint--valid' : ''}`}>
         {filled > 0
           ? `${filled} platform${filled > 1 ? 's' : ''} added`
           : 'Fill in at least one'}
-      </Text>
+      </span>
     </div>
   );
 }

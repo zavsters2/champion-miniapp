@@ -1,8 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react';
-import { useFoundation } from '@picsart/design-system/foundation/initFoundation';
-import { ThemeLightValues, ThemeDarkValues } from '@picsart/design-system/foundation/themes';
-import { usePicsart } from './PicsartProvider';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Apply from './pages/Apply';
@@ -18,16 +15,6 @@ import './App.css';
 
 export default function App() {
   const [userState, setUserState] = useState('landing');
-  const { theme } = usePicsart();
-
-  // DS adds .dark / .light class to <html> and injects CSS variables
-  useFoundation({
-    themes: [
-      { key: 'dark', value: ThemeDarkValues, selected: theme === 'dark' },
-      { key: 'light', value: ThemeLightValues, selected: theme === 'light' },
-    ],
-    writingMode: 'ltr',
-  });
 
   return (
     <BrowserRouter>

@@ -1,5 +1,3 @@
-import { Text, TextElementTypes } from '@picsart/design-system/components/Text';
-
 const STEPS = [
   {
     num: '1',
@@ -21,15 +19,15 @@ const STEPS = [
 export default function HowItWorksStep() {
   return (
     <div className="hiw-step">
-      <Text elementType={TextElementTypes.H2} className="step-title">How It Works</Text>
-      <Text elementType={TextElementTypes.P} className="step-subtitle">Three simple steps to start earning</Text>
+      <h2 className="step-title">How It Works</h2>
+      <p className="step-subtitle">Three simple steps to start earning</p>
       <div className="hiw-cards">
         {STEPS.map((s) => (
           <div className="hiw-card" key={s.num}>
             <div className="hiw-num">{s.num}</div>
             <div className="hiw-card-text">
-              <Text elementType={TextElementTypes.Strong}>{s.title}</Text>
-              <Text elementType={TextElementTypes.Span} className="hiw-card-desc">{s.desc}</Text>
+              <strong>{s.title}</strong>
+              <span className="hiw-card-desc">{s.desc}</span>
             </div>
           </div>
         ))}

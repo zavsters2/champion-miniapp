@@ -10,12 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@picsart/design-system": "^7.21.15",
-    "@picsart/miniapps-sdk": "^11.15.1",
-    "@picsart/web-replay-sdk": "^3.4.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-jss": "^10.10.0",
     "react-router-dom": "^7.13.0"
   },
   "devDependencies": {

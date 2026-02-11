@@ -1,27 +1,24 @@
-/* Cascade Design System provides theme variables via :root.dark / :root.light
-   --backgrounds-*, --texts-*, --primary-*, --controls-*, --radius-*, etc.
-   We alias a few for convenience in page CSS. */
-
+/* Dark theme variables — replaces Cascade DS tokens */
 :root {
-  /* Aliases mapping custom tokens to Cascade DS tokens */
-  --bg-card: var(--backgrounds-tint-1);
-  --bg-card-hover: var(--backgrounds-tint-2);
-  --bg-input: var(--controls-background-default);
-  --border: var(--controls-border-default);
-  --text: var(--texts-base);
-  --text-secondary: var(--texts-tint-1);
-  --accent: var(--primary-base-default);
-  --accent-light: var(--primary-base-action);
-  --accent-glow: var(--primary-alpha-20);
-  --green: var(--success-base-default);
-  --green-dim: var(--positive-base-default);
-  --yellow: var(--warning-base-default);
-  --yellow-dim: var(--warning-base-default);
-  --red: var(--error-base-default);
-  --blue: var(--information-base-default);
-  --radius: var(--radius-12);
-  --radius-sm: var(--radius-8);
-  --radius-lg: var(--radius-16);
+  --backgrounds-base: #0a0a0a;
+  --bg-card: #161618;
+  --bg-card-hover: #1e1e22;
+  --bg-input: #1a1a1e;
+  --border: #2a2a2e;
+  --text: #f0f0f0;
+  --text-secondary: #8e8e93;
+  --accent: #C12CD1;
+  --accent-light: #d95ce6;
+  --accent-glow: rgba(193, 44, 209, 0.15);
+  --green: #34c759;
+  --green-dim: rgba(52, 199, 89, 0.12);
+  --yellow: #f5a623;
+  --yellow-dim: rgba(245, 166, 35, 0.12);
+  --red: #ff3b30;
+  --blue: #007aff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
 }
 
 * {
@@ -39,7 +36,8 @@ html, body {
 body {
   min-width: 320px;
   background-color: var(--backgrounds-base);
-  color: var(--texts-base);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 #root {
@@ -49,7 +47,7 @@ body {
 }
 
 a {
-  color: var(--primary-base-default);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -72,4 +70,141 @@ input, select, textarea {
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.2;
+}
+
+/* ── Shared form input styles ── */
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  border-color: var(--accent);
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.field-textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ── Shared divider ── */
+.step-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+
+/* ── Platform chip (review step) ── */
+.platform-chip {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Wizard buttons (Apply flow) ── */
+.wizard-btn {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.wizard-btn--filled {
+  background: var(--accent);
+  color: #fff;
+}
+
+.wizard-btn--filled:hover:not(:disabled) {
+  background: #d035e0;
+}
+
+.wizard-btn--filled:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wizard-btn--outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.wizard-btn--outline:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ── Wizard progress bar ── */
+.wizard-progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.wizard-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ── Pending page progress & skip button ── */
+.pending-progress {
+  width: 100%;
+  max-width: 280px;
+}
+
+.pending-progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pending-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.pending-skip-btn {
+  margin-top: 24px;
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--accent-light);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.2s;
+}
+
+.pending-skip-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
 }

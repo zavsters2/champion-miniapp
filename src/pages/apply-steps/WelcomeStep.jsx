@@ -1,5 +1,3 @@
-import { Text, TextElementTypes } from '@picsart/design-system/components/Text';
-
 const HIGHLIGHTS = [
   { icon: '$', text: '$5–15 per post' },
   { icon: '\u2191', text: 'Up to $500 bonuses' },
@@ -16,22 +14,20 @@ export default function WelcomeStep() {
         CHAMPION PROGRAM
       </div>
 
-      <Text
-        elementType={TextElementTypes.H1}
+      <h1
         className="welcome-title anim-fade"
         style={{ animationDelay: '0.25s' }}
       >
         Become a Picsart Champion
-      </Text>
+      </h1>
 
-      <Text
-        elementType={TextElementTypes.P}
+      <p
         className="welcome-subtitle anim-fade"
         style={{ animationDelay: '0.4s' }}
       >
         Earn $50–500+/month sharing what you create with Picsart AI tools.
         No follower minimum.
-      </Text>
+      </p>
 
       <div className="welcome-stats anim-fade" style={{ animationDelay: '0.55s' }}>
         <div className="welcome-stat">

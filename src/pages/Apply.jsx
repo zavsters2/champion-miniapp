@@ -1,7 +1,4 @@
 import { useState } from 'react';
-import { Button, ButtonVariants, ButtonSizeLG } from '@picsart/design-system/components/Button';
-import { Progress, ProgressVariants } from '@picsart/design-system/components/Progress';
-import { Text, TextElementTypes } from '@picsart/design-system/components/Text';
 
 import WelcomeStep from './apply-steps/WelcomeStep';
 import HowItWorksStep from './apply-steps/HowItWorksStep';
@@ -105,14 +102,12 @@ export default function Apply({ onSubmit }) {
     <div className="wizard-page">
       {step > 0 && (
         <div className="wizard-progress">
-          <Progress
-            variant={ProgressVariants.Linear}
-            percent={progressPercent}
-            isFullWidth
-          />
-          <Text elementType={TextElementTypes.Span} className="wizard-step-label">
+          <div className="wizard-progress-bar">
+            <div className="wizard-progress-fill" style={{ width: `${progressPercent}%` }} />
+          </div>
+          <span className="wizard-step-label">
             Step {step} of {STEPS.length - 1}
-          </Text>
+          </span>
         </div>
       )}
 
@@ -126,29 +121,23 @@ export default function Apply({ onSubmit }) {
 
       <div className="wizard-nav">
         {hint && (
-          <Text elementType={TextElementTypes.Span} className="wizard-hint">
+          <span className="wizard-hint">
             {hint}
-          </Text>
+          </span>
         )}
         <div className="wizard-nav-buttons">
           {step > 0 && (
-            <Button
-              variant={ButtonVariants.Outline}
-              size={ButtonSizeLG}
-              onClick={goBack}
-            >
+            <button className="wizard-btn wizard-btn--outline" onClick={goBack}>
               Back
-            </Button>
+            </button>
           )}
-          <Button
-            variant={ButtonVariants.Filled}
-            size={ButtonSizeLG}
-            isFullWidth
-            isDisabled={!canProceed}
+          <button
+            className="wizard-btn wizard-btn--filled"
+            disabled={!canProceed}
             onClick={goNext}
           >
             {STEPS[step].label}
-          </Button>
+          </button>
         </div>
       </div>
     </div>
