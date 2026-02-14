@@ -103,6 +103,15 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.5;
 }
 
+/* ── Checkbox for rules ── */
+.rules-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 /* ── Shared divider ── */
 .step-divider {
   border: none;

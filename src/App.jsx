@@ -10,11 +10,18 @@ import Leaderboard from './pages/Leaderboard';
 import Earnings from './pages/Earnings';
 import Accounts from './pages/Accounts';
 import CampaignDetail from './pages/CampaignDetail';
+import Onboarding from './pages/Onboarding';
 import Layout from './components/Layout';
 import './App.css';
 
 export default function App() {
   const [userState, setUserState] = useState('landing');
+  const [showOnboarding, setShowOnboarding] = useState(false);
+
+  const handleLogin = () => {
+    setShowOnboarding(true);
+    setUserState('approved');
+  };
 
   return (
     <BrowserRouter>
@@ -32,7 +39,7 @@ export default function App() {
           <>
             <Route
               path="/login"
-              element={<Login onLogin={() => setUserState('approved')} />}
+              element={<Login onLogin={handleLogin} />}
             />
             <Route path="*" element={<Navigate to="/login" replace />} />
           </>
@@ -65,6 +72,10 @@ export default function App() {
           </Route>
         )}
       </Routes>
+
+      {showOnboarding && (
+        <Onboarding onComplete={() => setShowOnboarding(false)} />
+      )}
     </BrowserRouter>
   );
 }

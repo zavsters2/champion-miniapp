@@ -1,0 +1,505 @@
+/* ═══════════════════════════════════════
+   OVERLAY & MODAL
+   ═══════════════════════════════════════ */
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: overlayIn 0.3s ease-out;
+}
+
+.onboarding-overlay--closing {
+  animation: overlayOut 0.3s ease-in forwards;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.onboarding-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  background: var(--backgrounds-base, #0a0a0a);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalIn 0.35s ease-out;
+}
+
+.onboarding-modal--closing {
+  animation: modalOut 0.3s ease-in forwards;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes modalOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(16px) scale(0.97); }
+}
+
+/* Re-scope wizard layout inside the modal */
+.onboarding-modal .wizard-progress {
+  padding: 20px 24px 0;
+}
+
+.onboarding-modal .wizard-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 24px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.onboarding-modal .wizard-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 24px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+
+.onboarding-modal .wizard-nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.onboarding-modal .wizard-step-label {
+  font-size: 12px;
+  color: var(--text-secondary, #8e8e93);
+  text-align: right;
+}
+
+.onboarding-modal .wizard-hint {
+  font-size: 12px;
+  color: var(--text-secondary, #8e8e93);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════
+   ELIGIBILITY STEP
+   ═══════════════════════════════════════ */
+.elig-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.elig-shield {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+
+.elig-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.elig-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.elig-item--passed {
+  border-color: var(--green);
+  background: var(--green-dim);
+}
+
+.elig-item--checking {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.elig-item-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.elig-pending {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.elig-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent-light);
+  animation: eligSpin 0.7s linear infinite;
+}
+
+@keyframes eligSpin {
+  to { transform: rotate(360deg); }
+}
+
+.elig-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  animation: eligPop 0.3s ease-out;
+}
+
+@keyframes eligPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.elig-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.elig-item-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.elig-item-detail {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.elig-item--pending .elig-item-label,
+.elig-item--pending .elig-item-detail {
+  opacity: 0.45;
+}
+
+/* Success banner */
+.elig-success {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--green-dim);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.elig-success-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.elig-success-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════
+   RULES STEP
+   ═══════════════════════════════════════ */
+.rules-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.rules-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.rules-card-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-glow);
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.rules-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rules-card-text strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rules-card-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.rules-agree {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 4px;
+  cursor: pointer;
+}
+
+.rules-agree-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════
+   TIERS STEP — Visual Journey
+   ═══════════════════════════════════════ */
+.tiers-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tiers-title {
+  background: linear-gradient(135deg, var(--text) 40%, var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Journey path */
+.tiers-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 16px 0 12px;
+  padding-left: 4px;
+}
+
+.tj-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.tj-node:last-child {
+  padding-bottom: 0;
+}
+
+/* Vertical connector line */
+.tj-connector {
+  position: absolute;
+  left: 22px;
+  top: 48px;
+  width: 2px;
+  bottom: 0;
+  background: var(--border);
+}
+
+.tj-node--active .tj-connector {
+  background: linear-gradient(to bottom, var(--accent) 0%, var(--border) 100%);
+}
+
+/* Badge circle */
+.tj-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tj-node--active .tj-badge {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.tj-badge-icon {
+  font-size: 20px;
+}
+
+/* Info section */
+.tj-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tj-info-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tj-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tj-you-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--accent);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.tj-rate {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.tj-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tj-perk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.tj-perk-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tj-unlock {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* Locked tiers are slightly dimmed */
+.tj-node:not(.tj-node--active) .tj-info {
+  opacity: 0.65;
+}
+
+.tj-node:not(.tj-node--active) .tj-badge {
+  opacity: 0.75;
+}
+
+/* Motivational banner */
+.tiers-motivate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--accent-glow);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 4px;
+}
+
+.tiers-motivate-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.tiers-motivate-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+.tiers-motivate-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 2px;
+}
