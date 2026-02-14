@@ -133,7 +133,7 @@
 }
 
 .land-title {
-  font-size: 52px;
+  font-size: 40px;
   font-weight: 900;
   line-height: 0.94;
   letter-spacing: -0.025em;
@@ -825,7 +825,7 @@
     max-height: 460px;
   }
   .land-title {
-    font-size: 72px;
+    font-size: 56px;
   }
   .land-subtitle {
     font-size: 16px;
@@ -874,7 +874,7 @@
 
 @media (min-width: 900px) {
   .land-title {
-    font-size: 88px;
+    font-size: 68px;
   }
   .land-section-title {
     font-size: 42px;
